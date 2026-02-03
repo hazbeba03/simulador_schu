@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simula tu Monedero SCHU</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .simulador {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: #c02d2e;
+    }
+
+    .valor {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .resultado {
+      background: #f7f7f7;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .resultado h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #c02d2e;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #c02d2e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    small {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      color: #777;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="simulador">
+    <h2>Simula tu monedero SCHU</h2>
+
+    <label>Monto a financiar</label>
+    <input type="range" id="monto" min="0" max="4" step="1" value="0">
+    <div class="valor">$<span id="montoValor"></span></div>
+
+    <label>Plazo (quincenas)</label>
+    <input type="range" id="plazo" min="0" max="3" step="1" value="0">
+    <div class="valor"><span id="plazoValor"></span> quincenas</div>
+
+    <div class="resultado">
+      <h3>$<span id="pago"></span> por quincena</h3>
+      <p>Total: $<span id="total"></span></p>
+    </div>
+
+    <button onclick="enviarWhats()">Quiero mi monedero SCHU</button>
+
+    <small>Cálculo informativo sujeto a validación.</small>
+  </div>
+
+<script>
+  const montos = [2800, 3500, 5000, 7500, 10000];
+  const plazos = [6, 9, 12, 16];
+
+  const monto = document.getElementById("monto");
+  const plazo = document.getElementById("plazo");
+
+  const montoValor = document.getElementById("montoValor");
+  const plazoValor = document.getElementById("plazoValor");
+
+  const pago = document.getElementById("pago");
+  const total = document.getElementById("total");
+
+  function calcular() {
+    let P = montos[monto.value];
+    let n = plazos[plazo.value];
+
+    let cuota = P / n;
+
+    montoValor.innerText = P.toLocaleString();
+    plazoValor.innerText = n;
+    pago.innerText = cuota.toFixed(2);
+    total.innerText = P.toLocaleString();
+  }
+
+  function enviarWhats() {
+    let P = montos[monto.value];
+    let n = plazos[plazo.value];
+    let cuota = (P / n).toFixed(2);
+
+    let msg = `Hola, quiero mi Monedero SCHU.%0A
+Monto: $${P}%0A
+Plazo: ${n} quincenas%0A
+Pago por quincena: $${cuota}`;
+
+    window.open(`https://wa.me/5214777270031?text=${msg}`, "_blank");
+  }
+
+  monto.oninput = calcular;
+  plazo.oninput = calcular;
+
+  calcular();
+</script>
+</body>
+</html>
